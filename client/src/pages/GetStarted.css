@@ -1,0 +1,565 @@
+/* ========================================
+   GET STARTED PAGE - Ludovic Argenty Style
+   ======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.get-started-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.05) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 2px, transparent 2px);
+  background-size: 40px 40px;
+  background-position: 0 0;
+  color: #000000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  cursor: none;
+}
+
+.get-started-container.visible {
+  opacity: 1;
+}
+
+/* ========================================
+   CUSTOM CURSOR STYLES
+   ======================================== */
+.get-started-container .custom-cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #000000;
+  border-radius: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 99999;
+  background-color: transparent;
+  will-change: width, height;
+  box-sizing: border-box;
+  opacity: 1;
+}
+
+.get-started-container .custom-cursor.cursor-hover {
+  width: 60px;
+  height: 60px;
+}
+
+.get-started-container .cursor-dot {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background-color: #000000;
+  border-radius: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 100000;
+  will-change: left, top;
+  opacity: 1;
+}
+
+.get-started-container .custom-cursor.cursor-hover ~ .cursor-dot {
+  display: none;
+}
+
+/* Hide cursor on mobile */
+@media (max-width: 768px) {
+  .get-started-container {
+    cursor: auto;
+  }
+  
+  .get-started-container .custom-cursor,
+  .get-started-container .cursor-dot {
+    display: none;
+  }
+}
+
+/* ========================================
+   NAVIGATION
+   ======================================== */
+.get-started-nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 40px;
+}
+
+.nav-content {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-number {
+  font-size: 14px;
+  font-weight: 500;
+  color: #999999;
+  letter-spacing: 0.8px;
+}
+
+.nav-text {
+  font-size: 16px;
+  font-weight: 400;
+  color: #666666;
+  text-transform: capitalize;
+  transition: color 0.3s ease;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.nav-btn:hover .nav-text {
+  color: #000000;
+}
+
+.nav-btn.active .nav-text {
+  color: #000000;
+}
+
+.nav-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 24px;
+  width: calc(100% - 24px);
+  height: 2px;
+  background-color: #000000;
+}
+
+/* ========================================
+   MAIN CONTENT
+   ======================================== */
+.get-started-main {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 40px 80px;
+}
+
+.content-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   HEADER SECTION
+   ======================================== */
+.header-section {
+  text-align: center;
+  margin-bottom: 100px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 8px 0;
+  margin-bottom: 40px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #000000;
+  margin-right: 12px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.status-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #666666;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.main-heading {
+  font-size: 90px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin-bottom: 30px;
+  color: #000000;
+}
+
+.heading-line {
+  display: block;
+}
+
+.heading-highlight {
+  color: #000000;
+}
+
+.subtext {
+  font-size: 18px;
+  color: #666666;
+  line-height: 1.7;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   CARDS CONTAINER
+   ======================================== */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  margin-bottom: 100px;
+}
+
+/* ========================================
+   OPTION CARDS
+   ======================================== */
+.option-card {
+  padding: 60px 40px;
+  background: #ffffff;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.option-card::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: #f5f5f5;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  opacity: 0.5;
+  transition: all 0.6s ease;
+  z-index: 0;
+}
+
+.option-card:hover::before {
+  transform: rotate(45deg) scale(1.2);
+  opacity: 0.7;
+}
+
+.option-card:hover {
+  transform: translateY(-5px);
+  border-color: #000000;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.advanced-card {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.advanced-card::before {
+  background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
+  border-radius: 40% 60% 60% 40% / 40% 50% 50% 60%;
+  top: -80px;
+  right: -80px;
+  width: 250px;
+  height: 250px;
+}
+
+.featured-label {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 6px 16px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.card-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.option-card:hover .card-icon {
+  transform: rotate(5deg);
+}
+
+.card-icon svg {
+  stroke: #000000;
+}
+
+.card-number {
+  font-size: 14px;
+  font-weight: 500;
+  color: #999999;
+  letter-spacing: 0.8px;
+}
+
+.card-title {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: #000000;
+}
+
+.card-description {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #666666;
+}
+
+.card-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.feature-tag {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #000000;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.option-card:hover .feature-tag {
+  border-color: rgba(0, 0, 0, 0.25);
+}
+
+.card-footer {
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #000000;
+  transition: transform 0.3s ease;
+}
+
+.option-card:hover .card-link {
+  transform: translateX(5px);
+}
+
+.card-link svg {
+  stroke: #000000;
+}
+
+/* ========================================
+   INFO SECTION
+   ======================================== */
+.info-section {
+  text-align: center;
+  padding: 80px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.info-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+}
+
+.info-item {
+  text-align: center;
+}
+
+.info-number {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 12px;
+  color: #000000;
+}
+
+.info-label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #666666;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.info-divider {
+  width: 1px;
+  height: 60px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.get-started-footer {
+  position: fixed;
+  bottom: 40px;
+  left: 40px;
+  z-index: 100;
+}
+
+.footer-content {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.footer-content p {
+  font-size: 14px;
+  color: #999999;
+  letter-spacing: 0.5px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 30px;
+}
+
+.footer-links a {
+  font-size: 14px;
+  color: #999999;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #000000;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 1024px) {
+  .main-heading {
+    font-size: 70px;
+  }
+
+  .cards-container {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .get-started-nav {
+    padding: 20px;
+  }
+
+  .nav-content {
+    gap: 30px;
+  }
+
+  .get-started-main {
+    padding: 100px 20px 60px;
+  }
+
+  .main-heading {
+    font-size: 50px;
+    letter-spacing: -1px;
+  }
+
+  .subtext {
+    font-size: 16px;
+  }
+
+  .cards-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .option-card {
+    padding: 40px 30px;
+  }
+
+  .info-grid {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .info-divider {
+    width: 60px;
+    height: 1px;
+  }
+
+  .get-started-footer {
+    position: static;
+    padding: 40px 20px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
